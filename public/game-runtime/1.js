@@ -3490,7 +3490,7 @@ if (window.__require) {
               return String(_0x3bdc73[_0x5165b6]);
             }
           }
-          return '0.32.0-android';
+          return '0.2.0-androidh5';
         }());
       };
     }

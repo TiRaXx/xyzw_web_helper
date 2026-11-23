@@ -350,7 +350,7 @@ window.loadJscAndDecode = async function (url, callback) {
 
 window.boot = async function () {
   window.__multi?.report('loading', '正在获取游戏版本信息')
-  const manifestVersion = window.MANIFEST_CLIENT_VERSION || '0.1.0-androidh5'
+  const manifestVersion = window.MANIFEST_CLIENT_VERSION || '0.2.0-androidh5'
   const settingsRes = await fetch(
     `https://xxz-xyzw.hortorgames.com/login/manifest?platform=hortor&version=${encodeURIComponent(manifestVersion)}`,
     {

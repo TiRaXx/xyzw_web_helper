@@ -364,7 +364,8 @@ window.parseRemoteBundleVers = function (settingsObj) {
 }
 
 window.loadRemoteBundleVers = async function () {
-  const manifestUrl = `https://xxz-xyzw.hortorgames.com/login/manifest?platform=hortor&version=0.32.0-android`
+  const manifestVersion = window.MANIFEST_CLIENT_VERSION || '0.2.0-androidh5'
+  const manifestUrl = `https://xxz-xyzw.hortorgames.com/login/manifest?platform=hortor&version=${encodeURIComponent(manifestVersion)}`
   console.log('[remoteAssets] POST manifest', manifestUrl)
 
   const settingsRes = await fetch(
@@ -394,6 +395,13 @@ window.loadRemoteBundleVers = async function () {
 
   const bundleVers = window.parseRemoteBundleVers(settingsObj)
   Object.assign(window._CCSettings.bundleVers, bundleVers)
+  // 同步新增资源包，避免本地 settings 的旧列表漏掉本周新活动。
+  Object.keys(bundleVers).forEach(function (bundleName) {
+    if (bundleName === 'COMMIT_ID' || bundleName === 'codeVersion') return
+    if (window._CCSettings.remoteBundles.indexOf(bundleName) === -1) {
+      window._CCSettings.remoteBundles.push(bundleName)
+    }
+  })
   console.log('[remoteAssets] 远程版本已拉取', {
     launcher: bundleVers.launcher,
     game: bundleVers.game,

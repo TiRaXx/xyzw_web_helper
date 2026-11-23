@@ -86,6 +86,29 @@ export async function readGameScript(url) {
   };
 }
 
+/** Clear the in-memory and IndexedDB script cache after an official resource update. */
+export async function clearGameScriptCache() {
+  memory.clear();
+  try {
+    const db = await database;
+    db?.close?.();
+  } catch {
+    /* ignore */
+  }
+  database = undefined;
+  if (typeof indexedDB === "undefined") return;
+  await new Promise((resolve) => {
+    let request;
+    try {
+      request = indexedDB.deleteDatabase("xyzw-public-game-scripts");
+    } catch {
+      resolve();
+      return;
+    }
+    request.onsuccess = request.onerror = request.onblocked = () => resolve();
+  });
+}
+
 export async function cacheGameScript(url, response) {
   if (
     response.status !== 200 ||

@@ -2,13 +2,17 @@
   <div class="login-page">
     <div class="login-container">
       <!-- 登录表单卡片 -->
-      <div class="login-card glass">
+      <div class="login-card">
         <div class="card-header">
           <div class="brand">
-            <img src="/icons/xiaoyugan.png" alt="XYZW" class="brand-logo" />
-            <h1 class="brand-title">XYZW 游戏管理系统</h1>
+            <img
+              src="/icons/xiaoyugan.png"
+              alt="战魂小助手"
+              class="brand-logo"
+            />
+            <h1 class="brand-title">战魂小助手</h1>
           </div>
-          <p class="welcome-text">欢迎回来，请登录您的账户</p>
+          <p class="welcome-text">欢迎回来，登录后继续俱乐部日常～</p>
         </div>
 
         <div class="card-body">
@@ -112,14 +116,21 @@
               立即注册
             </n-button>
           </div>
+
+          <div class="contact-hint">
+            <p>首次使用遇到问题？联系小雪～</p>
+            <p class="contact-hint-detail">
+              {{ CONTACT_XIAOXUE_LABEL }}：{{ CONTACT_XIAOXUE }}
+            </p>
+          </div>
         </div>
       </div>
 
       <!-- 功能展示 -->
       <div class="features-showcase">
         <div class="showcase-header">
-          <h2>为什么选择 XYZW？</h2>
-          <p>专业的游戏管理平台，让游戏变得更轻松</p>
+          <h2>为什么选择战魂小助手？ ✨</h2>
+          <p>多窗口、脚本与 Token，一处打理更省心</p>
         </div>
 
         <div class="features-list">
@@ -154,6 +165,7 @@ import { Cube, PersonCircle, Ribbon, Settings } from "@vicons/ionicons5";
 import { useMessage } from "naive-ui";
 import { onMounted, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
+import { CONTACT_XIAOXUE, CONTACT_XIAOXUE_LABEL } from "@/constants/contact";
 import { useAuthStore } from "@/stores/auth";
 
 const router = useRouter();
@@ -264,18 +276,25 @@ onMounted(() => {
 <style scoped lang="scss">
 .login-page {
   min-height: 100dvh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:
+    radial-gradient(
+      circle at 12% 12%,
+      rgba(255, 143, 177, 0.12),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(199, 184, 234, 0.12),
+      transparent 30%
+    ),
+    var(--bg-primary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
   padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
-}
-
-/* 深色主题下背景 */
-[data-theme="dark"] .login-page {
-  background: linear-gradient(135deg, #0f172a 0%, #1f2937 100%);
 }
 
 .login-container {
@@ -288,18 +307,24 @@ onMounted(() => {
 }
 
 .login-card {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-secondary);
   backdrop-filter: blur(20px);
   border-radius: var(--border-radius-xl);
   padding: var(--spacing-2xl);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
+  box-shadow: var(--clay-shadow);
+  border: 1px solid var(--border-light);
 
-/* 深色主题下登录卡片 */
-[data-theme="dark"] .login-card {
-  background: rgba(17, 24, 39, 0.85);
-  border-color: rgba(255, 255, 255, 0.1);
+  // 卡片内的链接式文字按钮：粉色加深，避免白底浅粉字过淡
+  :deep(.n-button--text-type) {
+    --n-text-color: var(--primary-color);
+    --n-text-color-hover: var(--primary-color-hover);
+    color: var(--primary-color);
+    color: color-mix(in srgb, var(--primary-color) 45%, var(--text-primary));
+
+    &:hover {
+      color: var(--primary-color-hover);
+    }
+  }
 }
 
 .card-header {
@@ -330,6 +355,7 @@ onMounted(() => {
 
 .welcome-text {
   color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 55%, var(--text-primary));
   font-size: var(--font-size-md);
   margin: 0;
 }
@@ -358,6 +384,7 @@ onMounted(() => {
 
 .divider-text {
   color: var(--text-tertiary);
+  color: color-mix(in srgb, var(--text-tertiary) 50%, var(--text-primary));
   font-size: var(--font-size-sm);
 }
 
@@ -380,15 +407,38 @@ onMounted(() => {
 .register-prompt {
   text-align: center;
   color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
 
   span {
     margin-right: var(--spacing-sm);
   }
 }
 
+.contact-hint {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-input, var(--border-radius-medium));
+  background: var(--primary-color-light);
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
+  text-align: center;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+
+  p {
+    margin: 0;
+  }
+}
+
+.contact-hint-detail {
+  color: var(--text-tertiary);
+  color: color-mix(in srgb, var(--text-tertiary) 45%, var(--text-primary));
+  font-size: var(--font-size-xs);
+}
+
 // 功能展示区域
 .features-showcase {
-  color: white;
+  color: var(--text-primary);
   padding: var(--spacing-xl);
 }
 
@@ -400,11 +450,13 @@ onMounted(() => {
     font-size: var(--font-size-3xl);
     font-weight: var(--font-weight-bold);
     margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
   }
 
   p {
     font-size: var(--font-size-lg);
-    opacity: 0.9;
+    color: var(--text-secondary);
+    color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
     margin: 0;
   }
 }
@@ -419,22 +471,24 @@ onMounted(() => {
   display: flex;
   gap: var(--spacing-lg);
   padding: var(--spacing-lg);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary);
   border-radius: var(--border-radius-large);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--clay-shadow-sm);
   transition: all var(--transition-normal);
 
   &:hover {
     transform: translateX(8px);
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--bg-tertiary);
+    box-shadow: var(--clay-shadow);
   }
 }
 
 .feature-icon {
   width: 48px;
   height: 48px;
-  color: white;
+  color: var(--primary-color);
   flex-shrink: 0;
 
   :deep(svg) {
@@ -450,10 +504,12 @@ onMounted(() => {
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
     margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
   }
 
   p {
-    opacity: 0.8;
+    color: var(--text-secondary);
+    color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
     line-height: var(--line-height-relaxed);
     margin: 0;
   }
@@ -473,7 +529,7 @@ onMounted(() => {
 .decoration-circle {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 143, 177, 0.14);
   animation: float 6s ease-in-out infinite;
 }
 

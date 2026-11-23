@@ -207,25 +207,29 @@ export async function fillHangUpTime({
 /**
  * Load task targets from the official data version returned by the game server.
  * Only immutable configuration is cached; role progress is never cached here.
- * @param {object} tokenStore Live command transport.
- * @param {string} tokenId Selected account identity.
+ * @param {object} _tokenStore Kept for caller compatibility; config no longer uses the command transport.
+ * @param {string} _tokenId Kept for caller compatibility.
  * @param {Function} [fetchConfig] Fetch implementation for the official CDN.
  * @returns {Promise<object>} Validated task definitions and point-reward thresholds.
  */
 export async function loadDailyTaskConfig(
-  tokenStore,
-  tokenId,
+  _tokenStore,
+  _tokenId,
   fetchConfig = globalThis.fetch,
 ) {
-  const response = await tokenStore.sendMessageWithPromise(
-    tokenId,
-    "system_getdatabundlever",
-    {},
-    15000,
+  // 版本号必须取自 CDN 的 version.json，而不是 WebSocket 的
+  // system_getdatabundlever (dataBundleVer)：两者不在同一命名空间，
+  // dataBundleVer 对应的数据包不以 data/<ver>/config.json 形式发布。
+  const versionResponse = await fetchConfig(
+    "https://xxz-xyzw-res.hortorgames.com/data/version.json",
+    { signal: AbortSignal.timeout(15000) },
   );
-  const version = response?.dataBundleVer;
+  if (!versionResponse.ok)
+    throw new Error("官方任务配置版本读取失败");
+  const versionInfo = await versionResponse.json();
+  const version = versionInfo?.version;
   if (typeof version !== "string" || !/^[\w-]+$/.test(version))
-    throw new Error("服务器未提供有效的任务配置版本");
+    throw new Error("官方未提供有效的任务配置版本");
   if (!configsByVersion.has(version)) {
     const loading = (async () => {
       const requested = await fetchOfficialTaskConfig(version, fetchConfig);

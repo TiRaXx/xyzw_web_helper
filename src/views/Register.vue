@@ -1,13 +1,17 @@
 <template>
   <div class="register-page">
     <div class="register-container">
-      <div class="register-card glass">
+      <div class="register-card">
         <div class="card-header">
           <div class="brand">
-            <img src="/icons/xiaoyugan.png" alt="XYZW" class="brand-logo" />
-            <h1 class="brand-title">注册 XYZW 账户</h1>
+            <img
+              src="/icons/xiaoyugan.png"
+              alt="战魂小助手"
+              class="brand-logo"
+            />
+            <h1 class="brand-title">注册战魂小助手账户</h1>
           </div>
-          <p class="welcome-text">加入我们，开始您的游戏管理之旅</p>
+          <p class="welcome-text">加入战魂小助手，开始你的俱乐部日常～</p>
         </div>
 
         <div class="card-body">
@@ -109,6 +113,13 @@
               立即登录
             </n-button>
           </div>
+
+          <div class="contact-hint">
+            <p>首次使用遇到问题？联系小雪～</p>
+            <p class="contact-hint-detail">
+              {{ CONTACT_XIAOXUE_LABEL }}：{{ CONTACT_XIAOXUE }}
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -120,6 +131,7 @@ import { Mail, PersonCircle } from "@vicons/ionicons5";
 import { useMessage } from "naive-ui";
 import { reactive, ref } from "vue";
 import { useRouter } from "vue-router";
+import { CONTACT_XIAOXUE, CONTACT_XIAOXUE_LABEL } from "@/constants/contact";
 import { useAuthStore } from "@/stores/auth";
 
 const router = useRouter();
@@ -224,17 +236,24 @@ const handleRegister = async () => {
 <style scoped lang="scss">
 .register-page {
   min-height: 100dvh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:
+    radial-gradient(
+      circle at 12% 12%,
+      rgba(255, 143, 177, 0.12),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(199, 184, 234, 0.12),
+      transparent 30%
+    ),
+    var(--bg-primary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--spacing-lg);
   padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
-}
-
-/* 深色主题下背景 */
-[data-theme="dark"] .register-page {
-  background: linear-gradient(135deg, #0f172a 0%, #1f2937 100%);
 }
 
 .register-container {
@@ -243,18 +262,24 @@ const handleRegister = async () => {
 }
 
 .register-card {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-secondary);
   backdrop-filter: blur(20px);
   border-radius: var(--border-radius-xl);
   padding: var(--spacing-2xl);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
+  box-shadow: var(--clay-shadow);
+  border: 1px solid var(--border-light);
 
-/* 深色主题下注册卡片 */
-[data-theme="dark"] .register-card {
-  background: rgba(17, 24, 39, 0.85);
-  border-color: rgba(255, 255, 255, 0.1);
+  // 卡片内的链接式文字按钮：粉色加深，避免白底浅粉字过淡
+  :deep(.n-button--text-type) {
+    --n-text-color: var(--primary-color);
+    --n-text-color-hover: var(--primary-color-hover);
+    color: var(--primary-color);
+    color: color-mix(in srgb, var(--primary-color) 45%, var(--text-primary));
+
+    &:hover {
+      color: var(--primary-color-hover);
+    }
+  }
 }
 
 .card-header {
@@ -285,6 +310,7 @@ const handleRegister = async () => {
 
 .welcome-text {
   color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 55%, var(--text-primary));
   font-size: var(--font-size-md);
   margin: 0;
 }
@@ -315,10 +341,33 @@ const handleRegister = async () => {
 .login-prompt {
   text-align: center;
   color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
 
   span {
     margin-right: var(--spacing-sm);
   }
+}
+
+.contact-hint {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-input, var(--border-radius-medium));
+  background: var(--primary-color-light);
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
+  text-align: center;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+
+  p {
+    margin: 0;
+  }
+}
+
+.contact-hint-detail {
+  color: var(--text-tertiary);
+  color: color-mix(in srgb, var(--text-tertiary) 45%, var(--text-primary));
+  font-size: var(--font-size-xs);
 }
 
 @media (max-width: 640px) {

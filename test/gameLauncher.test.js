@@ -64,12 +64,12 @@ test("createCompatibleRandomUUID falls back to getRandomValues on HTTP", () => {
 
 test("buildMultiGameFrameSrc encodes scope and account without exposing token data", () => {
   assert.equal(typeof launcher.buildMultiGameFrameSrc, "function");
-  assert.equal(
+  assert.match(
     launcher.buildMultiGameFrameSrc("/helper/", {
       scopeId: "mg-0123456789abcdef0123456789abcdef",
       tokenId: "account / 一号",
     }),
-    "/helper/game/multi-game.html?scope=mg-0123456789abcdef0123456789abcdef&bin_id=account%20%2F%20%E4%B8%80%E5%8F%B7",
+    /^\/helper\/game\/multi-game\.html\?v=[\d.]+&scope=mg-0123456789abcdef0123456789abcdef&bin_id=account%20%2F%20%E4%B8%80%E5%8F%B7$/,
   );
 });
 

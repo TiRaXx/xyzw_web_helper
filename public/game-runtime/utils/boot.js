@@ -333,7 +333,7 @@
         var retryCount = 0;
         download_func = function () {
             var server = window.SERVER || settings.server || 'https://xxz-xyzw-res.hortorgames.com';
-            var manifestVersion = window.MANIFEST_CLIENT_VERSION || '0.1.0-androidh5';
+            var manifestVersion = window.MANIFEST_CLIENT_VERSION || '0.2.0-androidh5';
             getManifest(server + '/login/manifest?platform=hortor&version=' + encodeURIComponent(manifestVersion), {
                 responseType: 'json',
                 header: {

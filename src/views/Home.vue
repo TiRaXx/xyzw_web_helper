@@ -1,12 +1,16 @@
 <template>
   <div class="home-page">
     <!-- 导航栏 -->
-    <nav class="navbar glass">
+    <nav class="navbar">
       <div class="container">
         <div class="nav-content">
           <div class="nav-brand">
-            <img src="/icons/xiaoyugan.png" alt="XYZW" class="brand-logo" />
-            <span class="brand-text">XYZW 游戏管理系统</span>
+            <img
+              src="/icons/xiaoyugan.png"
+              alt="战魂小助手"
+              class="brand-logo"
+            />
+            <span class="brand-text">战魂小助手</span>
           </div>
 
           <div class="mobile-menu-button">
@@ -23,6 +27,7 @@
                 text
                 type="primary"
                 size="large"
+                class="home-text-button"
                 @click="router.push('/login')"
               >
                 登录
@@ -135,8 +140,10 @@
         <div class="container">
           <div class="hero-content">
             <div class="hero-text">
-              <h1 class="hero-title">专业的游戏管理平台</h1>
-              <p class="hero-subtitle">让游戏变得更简单，让管理变得更高效</p>
+              <h1 class="hero-title">战魂小助手 ✦</h1>
+              <p class="hero-subtitle">
+                咸鱼之王俱乐部 · 多窗口游戏与 Token 管理，一起轻松开工～
+              </p>
               <div class="hero-actions">
                 <n-button
                   type="primary"
@@ -150,13 +157,13 @@
                     )
                   "
                 >
-                  {{ authStore.isAuthenticated ? "进入控制台" : "立即开始" }}
+                  {{ authStore.isAuthenticated ? "进入控制台" : "立即开工" }} ✨
                 </n-button>
                 <n-button
                   text
                   type="primary"
                   size="large"
-                  class="hero-button"
+                  class="hero-button home-text-button"
                   @click="scrollToFeatures"
                 >
                   了解更多
@@ -189,8 +196,10 @@
       <section ref="featuresSection" class="features-section">
         <div class="container">
           <div class="section-header">
-            <h2 class="section-title">核心功能</h2>
-            <p class="section-subtitle">为您提供全方位的游戏管理解决方案</p>
+            <h2 class="section-title">能帮你做什么 ✨</h2>
+            <p class="section-subtitle">
+              多窗口、脚本、Token，一站式打理俱乐部日常
+            </p>
           </div>
 
           <div class="features-grid">
@@ -235,21 +244,31 @@
       <div class="container">
         <div class="footer-content">
           <div class="footer-brand">
-            <img src="/icons/xiaoyugan.png" alt="XYZW" class="footer-logo" />
-            <span class="footer-text">XYZW 游戏管理系统</span>
+            <img
+              src="/icons/xiaoyugan.png"
+              alt="战魂小助手"
+              class="footer-logo"
+            />
+            <span class="footer-text">战魂小助手</span>
           </div>
           <div class="footer-links">
             <router-link to="/changelog" class="footer-link">
               更新日志
             </router-link>
-            <a href="#" class="footer-link">关于我们</a>
-            <a href="#" class="footer-link">隐私政策</a>
-            <a href="#" class="footer-link">服务条款</a>
-            <a href="#" class="footer-link">联系我们</a>
+            <router-link to="/admin/about" class="footer-link">
+              关于
+            </router-link>
+            <span class="footer-link footer-contact"> 💬 有问题联系小雪 </span>
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2024 XYZW. All rights reserved.</p>
+          <p>
+            &copy; 2026 战魂小助手 · 基于 {{ ORIGINAL_PROJECT.name }} 二次开发 ·
+            {{ ORIGINAL_PROJECT.license }}
+          </p>
+          <p class="footer-contact-detail">
+            {{ CONTACT_XIAOXUE_LABEL }}：{{ CONTACT_XIAOXUE }}
+          </p>
         </div>
       </div>
     </footer>
@@ -260,6 +279,8 @@
 import { Cube, Menu, PersonCircle, Ribbon, Settings } from "@vicons/ionicons5";
 import { markRaw, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+import { CONTACT_XIAOXUE, CONTACT_XIAOXUE_LABEL } from "@/constants/contact";
+import { ORIGINAL_PROJECT } from "@/constants/release";
 import { useAuthStore } from "@/stores/auth";
 
 const router = useRouter();
@@ -319,10 +340,10 @@ const features = ref([
 
 // 统计数据
 const stats = ref([
-  { id: 1, number: "1000+", label: "活跃用户" },
-  { id: 2, number: "50K+", label: "管理角色" },
-  { id: 3, number: "100K+", label: "完成任务" },
-  { id: 4, number: "99.9%", label: "系统稳定性" },
+  { id: 1, number: "多开", label: "窗口并排游戏" },
+  { id: 2, number: "本地", label: "Token 存储" },
+  { id: 3, number: "双主题", label: "深浅随心切换" },
+  { id: 4, number: "v0.2", label: "当前版本" },
 ]);
 
 // 滚动到功能区域
@@ -343,7 +364,19 @@ onMounted(() => {
 <style scoped lang="scss">
 .home-page {
   min-height: 100dvh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:
+    radial-gradient(
+      circle at 12% 12%,
+      rgba(255, 143, 177, 0.12),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(199, 184, 234, 0.12),
+      transparent 30%
+    ),
+    var(--bg-primary);
+  color: var(--text-primary);
   position: relative;
   overflow-x: hidden;
   padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
@@ -363,6 +396,7 @@ onMounted(() => {
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--border-radius-medium);
   color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 55%, var(--text-primary));
   text-decoration: none;
 }
 
@@ -386,8 +420,10 @@ onMounted(() => {
   right: 0;
   z-index: var(--z-fixed);
   padding: var(--spacing-md) 0;
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: var(--clay-shadow-sm);
 }
 
 .nav-content {
@@ -415,12 +451,27 @@ onMounted(() => {
 .brand-text {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  color: white;
+  color: var(--text-primary);
 }
 
 .nav-actions {
   display: flex;
   gap: var(--spacing-sm);
+
+  // 文字按钮避免粉色在奶油底上过淡
+  :deep(.n-button--text-type) {
+    --n-text-color: var(--text-primary);
+    color: var(--text-primary);
+
+    .n-button__content {
+      color: var(--text-primary) !important;
+    }
+
+    &:hover,
+    &:hover .n-button__content {
+      color: var(--primary-color-hover) !important;
+    }
+  }
 }
 
 // 主要内容
@@ -444,7 +495,7 @@ onMounted(() => {
 }
 
 .hero-text {
-  color: white;
+  color: var(--text-primary);
 }
 
 .hero-title {
@@ -452,19 +503,28 @@ onMounted(() => {
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   margin-bottom: var(--spacing-md);
-  background: linear-gradient(
-    45deg,
-    var(--bg-primary),
-    var(--primary-color-light)
+  // 回退色：渐变的 background-clip 失效时仍是可读的正文色
+  color: var(--text-primary);
+  // 奶油底上用偏深的粉→紫渐变；深色主题下 text-primary 变浅，渐变自动提亮
+  background-image: linear-gradient(
+    135deg,
+    var(--primary-color-hover),
+    var(--secondary-color)
+  );
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary-color) 40%, var(--text-primary)),
+    color-mix(in srgb, var(--secondary-color) 35%, var(--text-primary))
   );
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero-subtitle {
   font-size: var(--font-size-xl);
-  opacity: 0.9;
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
   margin-bottom: var(--spacing-xl);
   line-height: var(--line-height-relaxed);
 }
@@ -472,11 +532,34 @@ onMounted(() => {
 .hero-actions {
   display: flex;
   gap: var(--spacing-md);
+
+  // 次要文字按钮：避免浅粉字落在奶油底上
+  :deep(.n-button--text-type) {
+    --n-text-color: var(--text-primary);
+    color: var(--text-primary);
+
+    .n-button__content {
+      color: var(--text-primary) !important;
+    }
+
+    &:hover,
+    &:hover .n-button__content {
+      color: var(--primary-color-hover) !important;
+    }
+  }
 }
 
 .hero-button {
   padding: var(--spacing-md) var(--spacing-xl);
   font-size: var(--font-size-lg);
+}
+
+:deep(.home-text-button .n-button__content) {
+  color: var(--text-primary) !important;
+}
+
+:deep(.home-text-button:hover .n-button__content) {
+  color: var(--primary-color-hover) !important;
 }
 
 // 功能卡片
@@ -487,23 +570,24 @@ onMounted(() => {
 }
 
 .feature-card {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-light);
   border-radius: var(--border-radius-large);
+  box-shadow: var(--clay-shadow-sm);
   padding: var(--spacing-lg);
   transition: all var(--transition-normal);
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--clay-shadow-hover);
   }
 }
 
 .card-icon {
   width: 48px;
   height: 48px;
-  color: #fff;
+  color: var(--primary-color);
   margin-bottom: var(--spacing-md);
 
   :deep(svg) {
@@ -513,14 +597,15 @@ onMounted(() => {
 }
 
 .card-content h3 {
-  color: white;
+  color: var(--text-primary);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   margin-bottom: var(--spacing-sm);
 }
 
 .card-content p {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
   font-size: var(--font-size-sm);
   line-height: var(--line-height-relaxed);
 }
@@ -546,6 +631,7 @@ onMounted(() => {
 .section-subtitle {
   font-size: var(--font-size-lg);
   color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
   max-width: 600px;
   margin: 0 auto;
   line-height: var(--line-height-relaxed);
@@ -560,12 +646,15 @@ onMounted(() => {
 .feature-item {
   text-align: center;
   padding: var(--spacing-xl);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
   border-radius: var(--border-radius-large);
+  box-shadow: var(--clay-shadow-sm);
   transition: all var(--transition-normal);
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-heavy);
+    box-shadow: var(--clay-shadow-hover);
   }
 }
 
@@ -590,18 +679,17 @@ onMounted(() => {
 
 .feature-description {
   color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
   line-height: var(--line-height-relaxed);
 }
 
 // 统计区域
 .stats-section {
   padding: var(--spacing-2xl) 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-/* 深色主题下统计区背景 */
-[data-theme="dark"] .stats-section {
-  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  // 浅色为柔粉带，深色为深梅带（--primary-color-light 已按主题反相）
+  background: var(--primary-color-light);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .stats-grid {
@@ -612,24 +700,28 @@ onMounted(() => {
 
 .stat-item {
   text-align: center;
-  color: white;
+  color: var(--text-primary);
 }
 
 .stat-number {
   font-size: 3rem;
   font-weight: var(--font-weight-bold);
   margin-bottom: var(--spacing-sm);
+  color: var(--primary-color-hover);
+  color: color-mix(in srgb, var(--primary-color) 55%, var(--text-primary));
 }
 
 .stat-label {
   font-size: var(--font-size-lg);
-  opacity: 0.9;
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
 }
 
 // 页脚
 .footer {
-  background: rgba(0, 0, 0, 0.8);
-  color: white;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-light);
   padding: var(--spacing-xl) 0;
 }
 
@@ -661,19 +753,36 @@ onMounted(() => {
 }
 
 .footer-link {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
   transition: color var(--transition-fast);
 
   &:hover {
-    color: white;
+    color: var(--primary-color-hover);
   }
 }
 
 .footer-bottom {
   text-align: center;
   padding-top: var(--spacing-lg);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.6);
+  border-top: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
+
+  p {
+    margin: 0;
+  }
+}
+
+.footer-contact {
+  cursor: default;
+}
+
+.footer-bottom .footer-contact-detail {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  color: color-mix(in srgb, var(--text-tertiary) 55%, var(--text-primary));
 }
 
 // 响应式设计

@@ -136,7 +136,7 @@ function isFailure(value) {
 export function buildMultiGameFrameSrc(baseUrl, session) {
   const scope = encodeURIComponent(session.scopeId);
   const tokenId = encodeURIComponent(session.tokenId);
-  return `${normalizeBaseUrl(baseUrl)}game/multi-game.html?scope=${scope}&bin_id=${tokenId}`;
+  return `${normalizeBaseUrl(baseUrl)}game/multi-game.html?v=20261209.1&scope=${scope}&bin_id=${tokenId}`;
 }
 
 export function resolveMultiGameFrameMessage({

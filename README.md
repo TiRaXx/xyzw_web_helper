@@ -1,10 +1,10 @@
-# XYZW Web Helper
+# 战魂小助手
 
 <div align="center">
 
-![XYZW Logo](public/xiaoyugan.png)
+![战魂小助手 Logo](public/xiaoyugan.png)
 
-**🎮 咸鱼自动化web平台**
+**🎮 咸鱼之王俱乐部多窗口游戏与 Token 管理工具**
 
 [![Vue 3](https://img.shields.io/badge/Vue-3.4+-4FC08D?style=flat&logo=vue.js&logoColor=white)](https://vuejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.0+-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -12,9 +12,22 @@
 [![WebSocket](https://img.shields.io/badge/WebSocket-BON%20Protocol-FF6B6B?style=flat&logo=websocket&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg?style=flat)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-基于Vue 3 + Vite的现代化XYZW游戏辅助工具，支持Token管理、WebSocket通信、游戏自动化等功能。
+基于 Vue 3 + Vite 的俱乐部多窗口游戏助手，支持多账号并排游戏、统一脚本中心、Token 管理与 WebSocket 通信。
+
+> 本项目基于 [w1249178256/xyzw_web_helper](https://github.com/w1249178256/xyzw_web_helper) 二次开发，原作者署名保留，遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 协议。
 
 </div>
+
+---
+
+## 💬 有问题联系小雪
+
+首次使用遇到问题、Token 导入失败，或想反馈 bug / 提建议，都可以联系小雪：
+
+- **联系方式**：`QQ 群 / 微信 / 邮箱`（占位，上线前替换为实际值）
+- **占位值**：`此处填写`
+
+> 联系方式统一维护在 `src/constants/contact.js` 的 `CONTACT_XIAOXUE` 与 `CONTACT_XIAOXUE_LABEL`，页面（登录 / 注册 / 关于 / 页脚 / 侧边栏）均引用该配置，替换一次即可全站生效。
 
 ---
 
@@ -221,61 +234,6 @@ Cloudflare Pages 会自动识别 `dist/_worker.js` 并启用 Advanced Mode，无
 
 > 注意：`npm run preview` 仅提供静态文件预览，无法执行 `worker.js` 中的代理逻辑。请使用 `wrangler` 进行全功能预览。
 
-### 部署TokenURL获取服务 (Python)
-
-本项目提供了一个基于 Python Flask 的配套后端服务，用于管理游戏 bin 文件并提供 Token 获取接口。
-
-**主要功能：**
-*   **多用户管理**：支持用户注册、登录、注销，每个用户拥有独立的文件存储空间。
-*   **Web 管理界面**：可视化管理 bin 文件，支持批量上传、删除。
-*   **安全认证**：内置登录认证机制，保护接口安全。
-*   **专属 Token**：为每个用户生成唯一的 Token，用于构建安全的访问链接。
-
-#### 1. 环境准备
-
-确保服务器安装了 Python 3.x，并安装依赖：
-
-```bash
-cd server
-pip install -r requirements.txt
-```
-
-#### 2. 配置
-
-服务启动时会自动检查 `server/config.json`，如果不存在则创建默认配置（包含默认管理员账号）。
-
-> **注意**：默认管理员账号为 `admin`，密码为 `admin123`。建议首次登录后修改密码或创建新账号。
-
-#### 3. 启动服务
-
-```bash
-python app.py
-```
-
-服务将在 `0.0.0.0:5000` 启动。
-
-#### 4. 使用方式
-
-1.  **注册/登录**：
-    访问 `http://<你的服务器IP>:5000`。
-    *   默认管理员：`admin` / `admin123`
-    *   普通用户：点击“注册新账号”创建自己的账号。
-
-2.  **上传 bin 文件**：
-    登录后，点击“上传”按钮，选择一个或多个 `.bin` 文件进行上传。文件将存储在您的专属目录下。
-
-3.  **获取 Token URL**：
-    上传成功后，列表中会显示每个文件的 Token URL。点击“复制完整链接”按钮。
-
-    URL 格式示例（包含用户专属 Token）：
-    ```
-    http://<你的服务器IP>:5000/<UserToken>/<bin文件名>/<base64编码>
-    ```
-
-4.  **账号管理**：
-    *   **修改密码**：点击“修改密码”按钮，在弹出的窗口中输入新密码进行修改。
-    *   **注销账号**：普通用户可以点击“注销账号”来永久删除账号及所有数据。管理员账号不可注销。
-
 ---
 
 ## 📖 使用指南
@@ -310,6 +268,8 @@ python app.py
 支持通过bin文件或多行输入同时导入多个Token。
 
 支持伏羲bin文件格式的Token批量导入。
+
+已有 Android 游戏备份的用户可以用[离线转换脚本](tools/android-backup/README.md)从 ZIP 或已解压目录生成 BIN。多账号备份会为每个账号分别生成一个文件。
 
 #### 导入步骤
 1. 进入 **Token管理** 页面
@@ -745,7 +705,8 @@ git push origin feature/new-feature
 
 ## 📞 联系方式
 
-- **项目主页**：[GitHub Repository](https://github.com/w1249178256/xyzw_web_helper)
+- **联系小雪**：`QQ 群 / 微信 / 邮箱`（占位：`此处填写`，见 `src/constants/contact.js`）
+- **原项目主页**：[GitHub Repository](https://github.com/w1249178256/xyzw_web_helper)
 - **问题反馈**：[GitHub Issues](https://github.com/w1249178256/xyzw_web_helper/issues)
 - **联系邮箱**：[发邮件给我](mailto:stevefeng59@gmail.com)
 - **TG群组**：[欢迎加入](https://t.me/+SEDhXWN_OpNiMGI1)

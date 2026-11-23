@@ -13,7 +13,8 @@
 
         <div class="error-text">
           <h1>页面未找到</h1>
-          <p>抱歉，您访问的页面不存在或已被移除。</p>
+          <p>抱歉，这个页面不存在或已被移除 (´･ω･`)</p>
+          <p class="error-hint">回到首页，继续用战魂小助手吧～</p>
         </div>
 
         <div class="error-actions">
@@ -37,21 +38,28 @@ const router = useRouter();
 <style scoped lang="scss">
 .not-found-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:
+    radial-gradient(
+      circle at 12% 12%,
+      rgba(255, 143, 177, 0.12),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(199, 184, 234, 0.12),
+      transparent 30%
+    ),
+    var(--bg-primary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--spacing-lg);
 }
 
-/* 深色主题下背景 */
-[data-theme="dark"] .not-found-page {
-  background: linear-gradient(135deg, #0f172a 0%, #1f2937 100%);
-}
-
 .error-content {
   text-align: center;
-  color: white;
+  color: var(--text-primary);
   max-width: 600px;
 }
 
@@ -63,7 +71,8 @@ const router = useRouter();
 .error-number {
   font-size: 12rem;
   font-weight: var(--font-weight-bold);
-  opacity: 0.1;
+  color: var(--primary-color);
+  opacity: 0.32;
   line-height: 1;
 }
 
@@ -72,7 +81,8 @@ const router = useRouter();
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  opacity: 0.6;
+  color: var(--primary-color);
+  opacity: 0.85;
 }
 
 .error-text {
@@ -82,13 +92,22 @@ const router = useRouter();
     font-size: var(--font-size-3xl);
     font-weight: var(--font-weight-bold);
     margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
   }
 
   p {
     font-size: var(--font-size-lg);
-    opacity: 0.9;
+    color: var(--text-secondary);
+    color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
     margin: 0;
   }
+}
+
+.error-text .error-hint {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--text-secondary) 60%, var(--text-primary));
 }
 
 .error-actions {

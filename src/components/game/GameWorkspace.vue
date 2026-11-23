@@ -9,6 +9,15 @@
         <NTag :type="launcher.activeCount ? 'success' : 'default'"
           >{{ launcher.activeCount }} 个窗口</NTag
         >
+        <NTag size="small" :type="gameBuild.available ? 'warning' : 'default'"
+          >资源 v{{ LOCAL_GAME_BUILD.version }}</NTag
+        >
+        <NButton
+          size="small"
+          :loading="gameBuild.checking"
+          @click="checkGameBuild"
+          >检查更新</NButton
+        >
         <label class="sound-control"
           ><NSwitch
             aria-label="全部游戏静音"
@@ -29,6 +38,25 @@
       @close="launcher.notice = ''"
       >{{ launcher.notice }}</NAlert
     >
+    <NAlert
+      v-if="gameBuild.available"
+      closable
+      type="info"
+      @close="gameBuild.available = false"
+    >
+      官方游戏壳已更新到 {{ gameBuild.official?.version }}，当前内置
+      {{ LOCAL_GAME_BUILD.version }}。可先清理缓存重载；若仍提示，请更新助手版本。
+      <NPopconfirm
+        positive-text="清理并重载"
+        negative-text="稍后"
+        @positive-click="applyGameUpdate"
+      >
+        <template #trigger>
+          <NButton size="tiny" type="primary">清理缓存并重载</NButton>
+        </template>
+        会关闭全部游戏窗口并清理脚本缓存，确定现在更新吗？
+      </NPopconfirm>
+    </NAlert>
     <div class="workspace-body">
       <aside class="account-list">
         <div class="account-heading">
@@ -299,15 +327,23 @@ import {
   NInput,
   NInputNumber,
   NModal,
+  NPopconfirm,
   NSelect,
   NSpace,
   NSwitch,
   NTag,
 } from "naive-ui";
-import { computed, nextTick, reactive, ref, watch } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useGameLauncherStore } from "@/stores/gameLauncher";
 import { useTokenStore } from "@/stores/tokenStore";
+import { clearGameScriptCache } from "@/utils/gameResourceCache";
+import {
+  compareGameBuild,
+  fetchOfficialGameBuild,
+  LOCAL_GAME_BUILD,
+  writeCachedGameBuild,
+} from "@/utils/gameVersionGate";
 
 const props = defineProps({ active: Boolean });
 const launcher = useGameLauncherStore();
@@ -320,6 +356,12 @@ const panels = new Map();
 const showDefaults = ref(false);
 const showWindowSettings = ref(false);
 const editingId = ref("");
+const gameBuild = reactive({
+  checking: false,
+  available: false,
+  official: null,
+  error: "",
+});
 const editing = reactive({ width: 360, height: 640, fps: 30, speed: 1.2 });
 const labels = {
   preparing: "准备中",
@@ -363,13 +405,42 @@ const panelStyle = (win) => ({
 });
 // A fragment-only change would keep the disposed document alive on restart.
 const frameUrl = (win) =>
-  `${import.meta.env.BASE_URL}game-runtime/index.html?instance=${encodeURIComponent(win.generation)}#id=${encodeURIComponent(win.id)}&generation=${encodeURIComponent(win.generation)}`;
+  `${import.meta.env.BASE_URL}game-runtime/index.html?instance=${encodeURIComponent(win.generation)}&build=${encodeURIComponent(LOCAL_GAME_BUILD.version)}#id=${encodeURIComponent(win.id)}&generation=${encodeURIComponent(win.generation)}`;
 const running = (tokenId) =>
   launcher.windows.find((win) => win.tokenId === tokenId);
 const toggle = (tokenId) =>
   running(tokenId)
     ? launcher.stop(running(tokenId).id)
     : launcher.start(tokenId);
+
+async function checkGameBuild() {
+  if (gameBuild.checking) return;
+  gameBuild.checking = true;
+  gameBuild.error = "";
+  try {
+    const official = await fetchOfficialGameBuild();
+    if (!official?.version) {
+      gameBuild.error = "暂时无法获取官方资源版本";
+      return;
+    }
+    const comparison = compareGameBuild(LOCAL_GAME_BUILD, official);
+    gameBuild.available = comparison.updateAvailable;
+    gameBuild.official = comparison.official;
+    writeCachedGameBuild(comparison.official);
+  } catch {
+    gameBuild.error = "暂时无法获取官方资源版本";
+  } finally {
+    gameBuild.checking = false;
+  }
+}
+
+async function applyGameUpdate() {
+  await clearGameScriptCache();
+  launcher.stopAll();
+  window.location.reload();
+}
+
+onMounted(checkGameBuild);
 
 function attachPanel(id, element) {
   if (element) panels.set(id, element);

@@ -18,7 +18,7 @@ import { useRouter } from "vue-router";
 
 const router = useRouter();
 
-const gameSrc = `${import.meta.env.BASE_URL}game/index.html`;
+const gameSrc = `${import.meta.env.BASE_URL}game/index.html?v=20261209.1`;
 
 function goBack() {
   router.push("/admin/dashboard");
